@@ -1,0 +1,40 @@
+{
+  "name": "quy-tu-thien",
+  "version": "1.0.0",
+  "description": "Nền tảng quyên góp từ thiện blockchain minh bạch",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve -s . -p 3000",
+    "dev": "live-server --port=3000",
+    "build": "echo 'Static HTML project - no build needed'",
+    "deploy": "echo 'Deploy to web server'"
+  },
+  "keywords": [
+    "blockchain",
+    "charity",
+    "donation",
+    "ethereum",
+    "web3",
+    "vietnam",
+    "crowdfunding"
+  ],
+  "author": "QuyTuThien Team",
+  "license": "MIT",
+  "dependencies": {
+    "web3": "^1.8.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0",
+    "live-server": "^1.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/quy-tu-thien/platform"
+  },
+  "homepage": "https://quy-tu-thien.github.io",
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

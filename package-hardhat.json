@@ -1,0 +1,49 @@
+{
+  "name": "quy-tu-thien-blockchain",
+  "version": "1.0.0",
+  "description": "Smart contract cho nền tảng quyên góp từ thiện minh bạch",
+  "main": "hardhat.config.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "deploy:polygon": "hardhat run scripts/deploy.js --network polygon",
+    "verify": "hardhat verify",
+    "start:frontend": "serve -s . -p 3000",
+    "dev": "concurrently \"hardhat node\" \"serve -s . -p 3000\"",
+    "install:all": "npm install && cd frontend && npm install"
+  },
+  "keywords": [
+    "blockchain",
+    "smart-contract",
+    "charity",
+    "donation",
+    "ethereum",
+    "hardhat",
+    "solidity"
+  ],
+  "author": "QuyTuThien Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@nomiclabs/hardhat-ethers": "^2.2.3",
+    "@nomiclabs/hardhat-etherscan": "^3.1.7",
+    "@typechain/ethers-v5": "^10.2.1",
+    "@typechain/hardhat": "^6.1.6",
+    "chai": "^4.3.7",
+    "concurrently": "^7.6.0",
+    "dotenv": "^16.0.3",
+    "ethers": "^5.7.2",
+    "hardhat": "^2.19.0",
+    "hardhat-gas-reporter": "^1.0.9",
+    "serve": "^14.2.0",
+    "solidity-coverage": "^0.8.5",
+    "typechain": "^8.1.1"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^4.9.3",
+    "web3": "^1.8.0"
+  }
+}
