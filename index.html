@@ -3,259 +3,665 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quy Tu Thien - Nền tảng quyên góp từ thiện blockchain</title>
-    
-    <!-- Bootstrap CSS -->
+    <title>Admin - QuyTuThien</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <!-- Custom CSS -->
-    <link href="css/style.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --primary-dark: #0891b2;
+            --secondary: #14b8a6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #06b6d4;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient-1: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            --gradient-2: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+            --gradient-3: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
+            --gradient-4: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        #connectWalletBtn {
+            background: var(--gradient-1);
+            border: none;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+        }
+
+        #connectWalletBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.6);
+        }
+
+        #adminWallet {
+            background: var(--light);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        /* Page Header with Gradient Background */
+        .page-header-section {
+            background: var(--gradient-1);
+            padding: 60px 0 80px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 76px;
+        }
+
+        .page-header-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(6, 182, 212, 0.3), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(20, 184, 166, 0.2), transparent 50%);
+            pointer-events: none;
+        }
+
+        .page-header-section h1 {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+        }
+
+        .page-header-section p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.1rem;
+        }
+
+        /* Tabs */
+        .nav-tabs {
+            border: none;
+            background: white;
+            padding: 10px;
+            border-radius: 20px;
+            gap: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-tabs .nav-link {
+            border: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .nav-tabs .nav-link:hover {
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+
+        .nav-tabs .nav-link.active {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .nav-tabs .nav-link i {
+            margin-right: 8px;
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 24px;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-body {
+            padding: 40px;
+        }
+
+        /* Info Card */
+        .info-card {
+            background: var(--gradient-3);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(34, 211, 238, 0.3);
+        }
+
+        .info-card h6 {
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card p {
+            margin: 0;
+            opacity: 0.95;
+        }
+
+        /* Form Elements */
+        .form-label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-label i {
+            color: var(--primary);
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            outline: none;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .input-group-text {
+            background: var(--light);
+            border: 2px solid #e2e8f0;
+            border-right: none;
+            color: var(--primary);
+            font-weight: 600;
+            border-radius: 12px 0 0 12px;
+        }
+
+        .input-group .form-control {
+            border-left: none;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.6);
+        }
+
+        .btn-outline-success {
+            border: 2px solid var(--success);
+            color: var(--success);
+            background: transparent;
+        }
+
+        .btn-outline-success:hover {
+            background: var(--success);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--gradient-2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+        }
+
+        /* Alerts */
+        .alert {
+            border: none;
+            border-radius: 12px;
+            padding: 16px 20px;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            color: #065f46;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #991b1b;
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #92400e;
+        }
+
+        /* Preview Container */
+        .preview-container {
+            margin-top: 15px;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 12px;
+            border: 2px dashed #e2e8f0;
+        }
+
+        .preview-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Feature Badge */
+        .feature-badge {
+            display: inline-block;
+            background: var(--gradient-4);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        /* Section Divider */
+        .section-divider {
+            margin: 40px 0;
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        /* Transaction Items */
+        .tx-item {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .tx-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Stats Cards */
+        .stat-card {
+            background: var(--gradient-1);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* Help Text */
+        .form-text {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-top: 6px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .card-body {
+                padding: 24px;
+            }
+
+            .nav-tabs .nav-link {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Success Message Animation */
+        .success-message {
+            animation: bounceIn 0.5s ease;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
         <div class="container">
             <a class="navbar-brand" href="index.html">
-                <img src="assets/logo.svg" alt="QuyTuThien Logo" height="40" class="me-2">
-                <span class="fw-bold text-primary">QuyTuThien</span>
+                <i class="fas fa-hand-holding-heart me-2"></i>
+                QuyTuThien Admin
             </a>
-            
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="index.html">Trang chủ</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="campaigns.html">Chiến dịch</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="about.html">Giới thiệu</a>
-                    </li>
-                </ul>
-                
-                <div class="d-flex align-items-center">
-                    <div id="walletInfo" class="me-3" style="display: none;">
-                        <small class="text-muted">Ví của bạn:</small><br>
-                        <span id="walletAddress" class="fw-bold"></span>
-                    </div>
-                    <button id="connectWalletBtn" class="btn btn-outline-primary me-2">
-                        <i class="fas fa-wallet me-2"></i>Kết nối ví
-                    </button>
-                    <div class="dropdown">
-                        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-user"></i>
-                        </button>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="profile.html">Hồ sơ</a></li>
-                            <li><a class="dropdown-item" href="my-donations.html">Quyên góp của tôi</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="#" onclick="disconnectWallet()">Đăng xuất</a></li>
-                        </ul>
-                    </div>
-                </div>
+            <div class="d-flex align-items-center gap-3">
+                <button id="connectWalletBtn" class="btn">
+                    <i class="fas fa-wallet"></i>
+                    <span class="d-none d-md-inline ms-2">Kết nối ví</span>
+                </button>
+                <span id="adminWallet"></span>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero-section bg-gradient-primary text-white py-5 position-relative overflow-hidden">
-        <div class="hero-background position-absolute w-100 h-100" style="top: 0; left: 0; z-index: 0;">
-            <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=1920&h=800&fit=crop&auto=format&q=80" 
-                 alt="Hero Background" 
-                 class="w-100 h-100" 
-                 style="object-fit: cover; opacity: 0.2;">
+    <!-- Page Header -->
+    <section class="page-header-section">
+        <div class="container position-relative">
+            <div class="text-center">
+                <h1><i class="fas fa-shield-alt me-3"></i>Bảng Quản Trị</h1>
+                <p>Quản lý và giám sát các chiến dịch từ thiện của bạn</p>
+            </div>
         </div>
-        <div class="position-relative" style="z-index: 1;">
-            <div class="container">
-                <div class="row align-items-center min-vh-50">
-                    <div class="col-lg-6">
-                        <h1 class="display-4 fw-bold mb-4">Quyên góp minh bạch với Blockchain</h1>
-                        <p class="lead mb-4">Nền tảng quyên góp từ thiện đầu tiên tại Việt Nam sử dụng công nghệ blockchain đảm bảo minh bạch và an toàn tuyệt đối.</p>
-                        <div class="d-flex flex-wrap gap-3">
-                            <a href="campaigns.html" class="btn btn-light btn-lg px-4">
-                                <i class="fas fa-heart me-2"></i>Bắt đầu ủng hộ
-                            </a>
-                            <button class="btn btn-outline-light btn-lg px-4" data-bs-toggle="modal" data-bs-target="#howItWorksModal">
-                                <i class="fas fa-play-circle me-2"></i>Cách hoạt động
+    </section>
+
+    <div class="container pb-5">
+        <!-- Tabs -->
+        <ul class="nav nav-tabs mb-4" id="adminTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="create-tab" data-bs-toggle="tab" data-bs-target="#create" type="button" role="tab">
+                    <i class="fas fa-plus-circle"></i>Tạo Chiến Dịch
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="disburse-tab" data-bs-toggle="tab" data-bs-target="#disburse" type="button" role="tab">
+                    <i class="fas fa-hand-holding-usd"></i>Giải Ngân
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- Create Campaign Tab -->
+            <div class="tab-pane fade show active" id="create" role="tabpanel">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="info-card">
+                            <h6><i class="fas fa-info-circle"></i>Hướng dẫn tạo chiến dịch</h6>
+                            <p>Điền đầy đủ thông tin bên dưới để tạo một chiến dịch từ thiện mới. Thông tin sẽ được lưu trữ trên blockchain để đảm bảo minh bạch.</p>
+                        </div>
+
+                        <form id="campaignForm">
+                            <div id="createAlert"></div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="fas fa-heading"></i>
+                                    Tiêu đề chiến dịch
+                                </label>
+                                <input type="text" class="form-control" id="title" placeholder="Ví dụ: Hỗ trợ xây nhà cho người nghèo..." required>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="fas fa-align-left"></i>
+                                    Nội dung hoàn cảnh
+                                </label>
+                                <textarea class="form-control" id="description" rows="5" placeholder="Mô tả chi tiết về hoàn cảnh cần hỗ trợ..." required></textarea>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="fas fa-image"></i>
+                                    Hình ảnh / Video
+                                </label>
+                                <input type="url" class="form-control mb-2" id="mediaUrl" placeholder="https://example.com/image.jpg">
+                                <input type="file" class="form-control" id="mediaFile" accept="image/*,video/*">
+                                <div id="mediaPreview" class="preview-container" style="display:none;"></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">
+                                        <i class="fas fa-coins"></i>
+                                        Số tiền cần quyên góp (ETH)
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">ETH</span>
+                                        <input type="number" step="0.000000000000000001" class="form-control" id="targetAmount" placeholder="0.00" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        Địa điểm
+                                    </label>
+                                    <input type="text" class="form-control" id="location" placeholder="Quận/Huyện, Tỉnh/Thành phố">
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="fas fa-bullseye"></i>
+                                    Mục tiêu cụ thể
+                                </label>
+                                <input type="text" class="form-control" id="specificGoals" placeholder="Ví dụ: Xây dựng 5 căn nhà, hỗ trợ 20 gia đình...">
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="fas fa-file-contract"></i>
+                                    Smart Contract Address
+                                    <span class="feature-badge">Blockchain</span>
+                                </label>
+                                <input type="text" class="form-control" id="campaignContractAddress" placeholder="0x..." required>
+                                <small class="form-text">Địa chỉ smart contract của chiến dịch trên blockchain</small>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="fas fa-qrcode"></i>
+                                    QR Code ví nhận tiền
+                                </label>
+                                <input type="url" class="form-control mb-2" id="qrUrl" placeholder="https://example.com/qr-code.png">
+                                <input type="file" class="form-control" id="qrFile" accept="image/*">
+                                <div id="qrPreview" class="preview-container" style="display:none;"></div>
+                            </div>
+
+                            <hr class="section-divider">
+
+                            <div class="d-flex gap-3 flex-wrap">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    Lưu và Đăng lên Database
+                                </button>
+                                <button id="registerOnChainBtn" type="button" class="btn btn-outline-success">
+                                    <i class="fas fa-link"></i>
+                                    Lưu địa chỉ lên Blockchain
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disburse Tab -->
+            <div class="tab-pane fade" id="disburse" role="tabpanel">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="info-card">
+                            <h6><i class="fas fa-info-circle"></i>Giải ngân cho chiến dịch</h6>
+                            <p>Chuyển tiền từ quỹ chiến dịch đến địa chỉ người nhận. Giao dịch sẽ được thực hiện trên blockchain.</p>
+                        </div>
+
+                        <form id="disburseForm">
+                            <div id="disburseAlert"></div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="fas fa-file-contract"></i>
+                                    Địa chỉ Smart Contract chiến dịch
+                                </label>
+                                <input type="text" class="form-control" id="disburseCampaignAddress" placeholder="0x..." required>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    Số tiền giải ngân (ETH)
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">ETH</span>
+                                    <input type="number" step="0.000000000000000001" class="form-control" id="disburseAmount" placeholder="0.00" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="fas fa-wallet"></i>
+                                    Địa chỉ ví người nhận
+                                </label>
+                                <input type="text" class="form-control" id="recipientAddress" placeholder="0x..." required>
+                            </div>
+
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <strong>Lưu ý:</strong> Giao dịch sẽ được gửi từ địa chỉ ví đã kết nối (Admin). Vui lòng kiểm tra kỹ thông tin trước khi thực hiện.
+                            </div>
+
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-paper-plane"></i>
+                                Gửi giao dịch giải ngân
                             </button>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="hero-stats bg-white text-dark p-4 rounded-3 shadow">
-                            <div class="row text-center">
-                                <div class="col-4">
-                                    <h3 class="text-primary fw-bold" id="totalCampaigns">1,234</h3>
-                                    <small class="text-muted">Chiến dịch</small>
-                                </div>
-                                <div class="col-4">
-                                    <h3 class="text-success fw-bold" id="totalDonated">5.6B VND</h3>
-                                    <small class="text-muted">Đã quyên góp</small>
-                                </div>
-                                <div class="col-4">
-                                    <h3 class="text-info fw-bold" id="totalSupporters">98K</h3>
-                                    <small class="text-muted">Người ủng hộ</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                        </form>
 
-    <!-- Featured Campaigns -->
-    <section class="py-5 bg-light">
-        <div class="container">
-            <div class="row mb-4">
-                <div class="col-lg-8">
-                    <h2 class="fw-bold">Chiến dịch nổi bật</h2>
-                    <p class="text-muted">Những chiến dịch quyên góp đang cần sự hỗ trợ khẩn cấp</p>
-                </div>
-                <div class="col-lg-4 text-end">
-                    <a href="campaigns.html" class="btn btn-outline-primary">
-                        Xem tất cả <i class="fas fa-arrow-right ms-2"></i>
-                    </a>
-                </div>
-            </div>
-            
-            <div class="row" id="featuredCampaigns">
-                <!-- Campaigns will be loaded here -->
-            </div>
-        </div>
-    </section>
+                        <hr class="section-divider">
 
-    <!-- Impact Section -->
-    <section class="py-5">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 mb-4">
-                    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600&h=400&fit=crop&auto=format&q=80" 
-                         alt="Community Impact" 
-                         class="w-100 rounded-3 shadow"
-                         style="object-fit: cover; height: 400px;">
-                </div>
-                <div class="col-lg-6 mb-4">
-                    <h2 class="fw-bold mb-4">Tác động tích cực đến cộng đồng</h2>
-                    <p class="text-muted mb-4">
-                        Với sự hỗ trợ của công nghệ blockchain, chúng tôi đã tạo ra những thay đổi tích cực trong cộng đồng. 
-                        Mỗi khoản quyên góp đều được theo dõi minh bạch từ lúc nhận đến khi sử dụng.
-                    </p>
-                    
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <div class="d-flex align-items-center">
-                                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3" 
-                                     style="width: 50px; height: 50px;">
-                                    <i class="fas fa-school"></i>
-                                </div>
-                                <div>
-                                    <h5 class="fw-bold mb-0">125+</h5>
-                                    <small class="text-muted">Trường học xây dựng</small>
+                        <h5 class="mb-4 fw-bold">
+                            <i class="fas fa-history me-2"></i>
+                            Giao dịch gần đây
+                        </h5>
+                        <div id="recentTxs">
+                            <div class="tx-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong class="d-block mb-1">Chưa có giao dịch</strong>
+                                        <p class="mb-0 text-muted small">Các giao dịch giải ngân sẽ hiển thị ở đây</p>
+                                    </div>
+                                    <i class="fas fa-info-circle text-muted fa-2x"></i>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <div class="d-flex align-items-center">
-                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" 
-                                     style="width: 50px; height: 50px;">
-                                    <i class="fas fa-heart"></i>
-                                </div>
-                                <div>
-                                    <h5 class="fw-bold mb-0">50K+</h5>
-                                    <small class="text-muted">Người được hỗ trợ y tế</small>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <div class="d-flex align-items-center">
-                                <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center me-3" 
-                                     style="width: 50px; height: 50px;">
-                                    <i class="fas fa-home"></i>
-                                </div>
-                                <div>
-                                    <h5 class="fw-bold mb-0">300+</h5>
-                                    <small class="text-muted">Gia đình có nhà mới</small>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <div class="d-flex align-items-center">
-                                <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center me-3" 
-                                     style="width: 50px; height: 50px;">
-                                    <i class="fas fa-graduation-cap"></i>
-                                </div>
-                                <div>
-                                    <h5 class="fw-bold mb-0">1,200+</h5>
-                                    <small class="text-muted">Học bổng đã trao</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- CTA Section -->
-    <section class="py-5 bg-primary text-white position-relative overflow-hidden">
-        <div class="position-absolute w-100 h-100" style="top: 0; left: 0; z-index: 0;">
-            <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1920&h=400&fit=crop&auto=format&q=80" 
-                 alt="CTA Background" 
-                 class="w-100 h-100" 
-                 style="object-fit: cover; opacity: 0.3;">
-        </div>
-        <div class="position-relative" style="z-index: 1;">
-            <div class="container">
-                <div class="text-center">
-                    <h2 class="fw-bold mb-4">Bắt đầu tạo ra sự khác biệt ngay hôm nay</h2>
-                    <p class="lead mb-4">Tham gia cùng hàng ngàn người đã tin tưởng và đóng góp cho cộng đồng</p>
-                    <div class="d-flex justify-content-center gap-3 flex-wrap">
-                        <a href="campaigns.html" class="btn btn-light btn-lg px-4">
-                            <i class="fas fa-heart me-2"></i>Ủng hộ ngay
-                        </a>
-                        <a href="about.html" class="btn btn-outline-light btn-lg px-4">
-                            <i class="fas fa-info-circle me-2"></i>Tìm hiểu thêm
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- How it Works Modal -->
-    <div class="modal fade" id="howItWorksModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Cách thức hoạt động</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row text-center">
-                        <div class="col-md-4 mb-4">
-                            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
-                                <i class="fas fa-wallet fs-4"></i>
-                            </div>
-                            <h6 class="mt-3">1. Kết nối ví</h6>
-                            <p class="text-muted">Kết nối ví MetaMask hoặc WalletConnect để bắt đầu</p>
-                        </div>
-                        <div class="col-md-4 mb-4">
-                            <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
-                                <i class="fas fa-search fs-4"></i>
-                            </div>
-                            <h6 class="mt-3">2. Chọn chiến dịch</h6>
-                            <p class="text-muted">Tìm kiếm và chọn chiến dịch bạn muốn ủng hộ</p>
-                        </div>
-                        <div class="col-md-4 mb-4">
-                            <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
-                                <i class="fas fa-heart fs-4"></i>
-                            </div>
-                            <h6 class="mt-3">3. Quyên góp</h6>
-                            <p class="text-muted">Thực hiện giao dịch minh bạch trên blockchain</p>
                         </div>
                     </div>
                 </div>
@@ -263,66 +669,68 @@
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="bg-dark text-white py-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 mb-4">
-                    <h5 class="fw-bold">QuyTuThien</h5>
-                    <p class="text-muted">Nền tảng quyên góp từ thiện minh bạch đầu tiên tại Việt Nam sử dụng công nghệ blockchain.</p>
-                    <div class="d-flex gap-3">
-                        <a href="#" class="text-white"><i class="fab fa-facebook"></i></a>
-                        <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
-                    </div>
-                </div>
-                <div class="col-lg-2 mb-4">
-                    <h6 class="fw-bold">Về chúng tôi</h6>
-                    <ul class="list-unstyled">
-                        <li><a href="#" class="text-muted text-decoration-none">Giới thiệu</a></li>
-                        <li><a href="#" class="text-muted text-decoration-none">Liên hệ</a></li>
-                        <li><a href="#" class="text-muted text-decoration-none">Blog</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-2 mb-4">
-                    <h6 class="fw-bold">Hỗ trợ</h6>
-                    <ul class="list-unstyled">
-                        <li><a href="#" class="text-muted text-decoration-none">FAQ</a></li>
-                        <li><a href="#" class="text-muted text-decoration-none">Hướng dẫn</a></li>
-                        <li><a href="#" class="text-muted text-decoration-none">Báo cáo</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-4 mb-4">
-                    <h6 class="fw-bold">Thống kê Blockchain</h6>
-                    <div class="bg-dark border rounded p-3">
-                        <div class="d-flex justify-content-between">
-                            <span>Block height:</span>
-                            <span id="blockHeight">18,456,789</span>
-                        </div>
-                        <div class="d-flex justify-content-between">
-                            <span>Tổng giao dịch:</span>
-                            <span id="totalTx">1,234,567</span>
-                        </div>
-                        <div class="d-flex justify-content-between">
-                            <span>Gas price:</span>
-                            <span id="gasPrice">21 Gwei</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <hr class="my-4">
-            <div class="text-center text-muted">
-                <p>&copy; 2025 QuyTuThien. Tất cả quyền được bảo lưu.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Web3.js -->
     <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
-    <!-- Custom JS -->
+    <script>
+        // Preview handlers
+        document.getElementById('mediaFile')?.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('mediaPreview');
+                    preview.style.display = 'block';
+                    if (file.type.startsWith('image/')) {
+                        preview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                    } else if (file.type.startsWith('video/')) {
+                        preview.innerHTML = `<video controls style="max-width: 100%; border-radius: 8px;"><source src="${e.target.result}" type="${file.type}"></video>`;
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('qrFile')?.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('qrPreview');
+                    preview.style.display = 'block';
+                    preview.innerHTML = `<img src="${e.target.result}" alt="QR Preview" style="max-width: 200px;">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Demo form handlers (replace with your actual implementation)
+        document.getElementById('campaignForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const alertDiv = document.getElementById('createAlert');
+            alertDiv.innerHTML = `
+                <div class="alert alert-success success-message">
+                    <i class="fas fa-check-circle me-2"></i>
+                    <strong>Thành công!</strong> Chiến dịch đã được tạo và lưu vào database.
+                </div>
+            `;
+            setTimeout(() => alertDiv.innerHTML = '', 5000);
+        });
+
+        document.getElementById('disburseForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const alertDiv = document.getElementById('disburseAlert');
+            alertDiv.innerHTML = `
+                <div class="alert alert-success success-message">
+                    <i class="fas fa-check-circle me-2"></i>
+                    <strong>Thành công!</strong> Giao dịch giải ngân đã được gửi lên blockchain.
+                </div>
+            `;
+            setTimeout(() => alertDiv.innerHTML = '', 5000);
+        });
+
+        console.log('Admin interface loaded');
+    </script>
     <script src="js/web3-connection.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
 </body>
 </html>
